@@ -14,8 +14,6 @@ This is my personal portfolio website where I showcase my skills, projects, and 
 - [Scripts](#scripts)
 - [Adding a Project](#adding-a-project)
 - [Deployment](#deployment)
-- [Contributing](#contributing)
-- [License](#license)
 - [Contact](#contact)
 
 ---
@@ -108,24 +106,6 @@ Projects are listed in `src/components/Project/project.json`. The first four ent
 ## **Deployment**
 
 The site is hosted on Netlify. Build with `npm run build` and publish the `dist/` folder. The `public/_redirects` file lets page addresses such as `/projects` load directly.
-
----
-
-## **Contributing**
-
-If you'd like to contribute to my portfolio, follow these steps:
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/your-feature`).
-3. Make your changes and commit them (`git commit -am 'Add new feature'`).
-4. Push to the branch (`git push origin feature/your-feature`).
-5. Create a new pull request.
-
----
-
-## **License**
-
-This project is licensed under the MIT License.
 
 ---
 
