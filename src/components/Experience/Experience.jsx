@@ -70,7 +70,7 @@ const Experience = ({ darkMode }) => {
             >
               {/* Dot */}
               <div
-                className={`absolute left-5 md:left-1/2 transform md:-translate-x-1/2 top-6 w-4 h-4 rounded-full border-4 z-20 ${
+                className={`absolute left-[18px] md:left-1/2 transform md:-translate-x-1/2 top-6 w-4 h-4 rounded-full border-4 z-20 ${
                   darkMode
                     ? "bg-white border-black"
                     : "bg-zinc-900 border-white"
@@ -80,7 +80,7 @@ const Experience = ({ darkMode }) => {
               {/* Card */}
               <m.div
                 whileHover={{ scale: 1.02 }}
-                className={`mt-6 md:mt-0 w-full md:w-5/12 p-6 rounded-2xl border shadow-md z-10 transition-all ${
+                className={`mt-6 md:mt-0 max-md:ml-12 md:w-5/12 p-6 rounded-2xl border shadow-md z-10 transition-all ${
                   darkMode
                     ? "bg-zinc-800 border-zinc-700 text-white"
                     : "bg-white border-zinc-200 text-zinc-900"

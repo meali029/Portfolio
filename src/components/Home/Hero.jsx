@@ -5,7 +5,7 @@ import CV from "../../assets/resume.pdf";
 
 const typingTexts = [
   "Full Stack Developer",
-  "MERN Stack Enthusiast",
+  ".NET & MERN Stack Engineer",
   "Crafting Clean Web Experiences",
 ];
 
@@ -79,7 +79,7 @@ const Hero = ({ darkMode }) => {
             key={idx}
             href={link}
             aria-label={label}
-            target="_blank"
+            target={link.startsWith("mailto:") ? undefined : "_blank"}
             rel="noopener noreferrer"
             className="p-3 rounded-full border border-current hover:bg-opacity-10 transition-all duration-300 hover:scale-110 shadow-md backdrop-blur-sm"
           >

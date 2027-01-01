@@ -31,7 +31,7 @@ const getPath = (id) => {
 };
 
 const Navbar = ({ darkMode, setDarkMode }) => {
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
   const isHomePage = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -75,6 +75,22 @@ const Navbar = ({ darkMode, setDarkMode }) => {
       document.body.classList.remove("overflow-hidden");
     }
   }, [menuOpen]);
+
+  // The open menu locks page scrolling, so close it on any navigation (the
+  // logo stays clickable above it) and when the screen grows past mobile size,
+  // where the menu and its close button are hidden.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [key]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = (e) => {
+      if (e.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
 
   // Handle Escape key to close menu
   useEffect(() => {

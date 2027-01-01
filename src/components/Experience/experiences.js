@@ -3,6 +3,13 @@ import { SiUpwork } from "react-icons/si";
 
 const experiences = [
     {
+      role: "Associate Software Engineer",
+      company: "Futurenostics",
+      duration: "Oct 2025 - Present",
+      description:
+        "Building enterprise web applications with C#, ASP.NET Core, Vue and SQL Server. Automated a manual workflow from 14–15 hours of staff effort to a few minutes, and carried out a production data migration from NoSQL to SQL Server.",
+    },
+    {
       role: "Full Stack Developer Intern",
       company: "Sillicom Technologies",
       duration: "Sep 2024 - Jan 2025",

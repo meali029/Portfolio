@@ -7,7 +7,7 @@ const About = ({ darkMode }) => {
 
   return (
     <section
-      className={`relative h-fit px-6 pt-24 pb-6 md:pb-26 md:pt-12 flex flex-col md:flex-row items-center justify-center gap-12 transition-all duration-500 overflow-hidden ${
+      className={`relative h-fit px-6 pt-24 md:px-24 pb-6 md:pb-26 md:pt-12 flex flex-col md:flex-row items-center justify-center gap-12 transition-all duration-500 overflow-hidden ${
         darkMode ? "bg-black text-white" : "bg-white text-zinc-900"
       }`}
     >
@@ -50,6 +50,13 @@ const About = ({ darkMode }) => {
                     ? "bg-zinc-700 text-white border-zinc-600 hover:bg-zinc-600"
                     : "bg-white text-zinc-800 border-gray-200 hover:bg-gray-100"
                 }`}>
+                  .NET / C#
+                </li>
+                <li className={`px-4 py-2 rounded-xl shadow-md border transition ${
+                  darkMode
+                    ? "bg-zinc-700 text-white border-zinc-600 hover:bg-zinc-600"
+                    : "bg-white text-zinc-800 border-gray-200 hover:bg-gray-100"
+                }`}>
                   MERN Stack
                 </li>
                 <li className={`px-4 py-2 rounded-xl shadow-md border transition ${
@@ -57,21 +64,14 @@ const About = ({ darkMode }) => {
                     ? "bg-zinc-700 text-white border-zinc-600 hover:bg-zinc-600"
                     : "bg-white text-zinc-800 border-gray-200 hover:bg-gray-100"
                 }`}>
-                  Tailwind CSS
+                  Next.js
                 </li>
                 <li className={`px-4 py-2 rounded-xl shadow-md border transition ${
                   darkMode
                     ? "bg-zinc-700 text-white border-zinc-600 hover:bg-zinc-600"
                     : "bg-white text-zinc-800 border-gray-200 hover:bg-gray-100"
                 }`}>
-                  React
-                </li>
-                <li className={`px-4 py-2 rounded-xl shadow-md border transition ${
-                  darkMode
-                    ? "bg-zinc-700 text-white border-zinc-600 hover:bg-zinc-600"
-                    : "bg-white text-zinc-800 border-gray-200 hover:bg-gray-100"
-                }`}>
-                  APIs & Animations
+                  SQL & Azure
                 </li>
               </ul>
             </div>
@@ -84,7 +84,7 @@ const About = ({ darkMode }) => {
       <m.div
         onHoverStart={() => setShowTechCard(true)}
         onHoverEnd={() => setShowTechCard(false)}
-        className="relative group z-30"
+        className="relative group z-30 shrink-0"
       >
         <m.div
           whileHover={{ scale: 1.05 }}
@@ -123,27 +123,27 @@ const About = ({ darkMode }) => {
           }`}
         >
           Hey there 👋 I'm <span className="font-semibold">Mehboob Ali</span>, a
-          Full Stack Developer and Software Engineering student based in
-          Pakistan 🇵🇰. I build sleek, responsive, and futuristic web
-          experiences.
+          Full Stack Software Engineer based in Islamabad, Pakistan 🇵🇰, with
+          a BS in Software Engineering from Air University. I currently work as
+          an Associate Software Engineer at Futurenostics.
         </p>
         <p
           className={`text-base md:text-lg leading-relaxed mb-4  ${
             darkMode ? "text-zinc-300" : "text-zinc-800"
           }`}
         >
-          I use the MERN stack (MongoDB, Express, React, Node.js), styled with
-          Tailwind, and I love experimenting with APIs, animations, and modern
-          tooling.
+          At work I build enterprise web applications with C#, ASP.NET Core,
+          Vue and SQL databases. I also build with the MERN stack (MongoDB,
+          Express, React, Node.js) and Next.js.
         </p>
         <p
           className={`text-base md:text-lg leading-relaxed mb-4  ${
             darkMode ? "text-zinc-300" : "text-zinc-800"
           }`}
         >
-          Real-world builds? A <strong>Travel Website</strong>, a{" "}
-          <strong>Learning Platform</strong>, and interactive portfolios
-          designed to solve problems and wow users 🚀.
+          Real-world builds? <strong>SkillUp</strong>, a freelancing
+          marketplace with AI-based proposal scoring, and{" "}
+          <strong>Roomsy</strong>, a roommate matching platform 🚀.
         </p>
         <p
           className={`text-base md:text-lg leading-relaxed  ${

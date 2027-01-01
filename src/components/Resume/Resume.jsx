@@ -1,39 +1,9 @@
 import React from "react";
 import { m } from "framer-motion";
 import { FileDown, Eye } from "lucide-react";
-import {
-  SiHtml5,
-  SiCss3,
-  SiJavascript,
-  SiReact,
-  SiNodedotjs,
-  SiExpress,
-  SiMongodb,
-  SiTailwindcss,
-  SiFirebase,
-  SiGithub,
-  SiFramer,
-  SiGit,
-} from "react-icons/si";
 import CV from "../../assets/resume.pdf";
+import skillGroups from "./skills";
 
-const skills = [
-  { name: "HTML", icon: <SiHtml5 className="text-orange-500" /> },
-  { name: "CSS", icon: <SiCss3 className="text-blue-500" /> },
-  { name: "JavaScript", icon: <SiJavascript className="text-yellow-400" /> },
-  { name: "React", icon: <SiReact className="text-blue-400" /> },
-  { name: "Node.js", icon: <SiNodedotjs className="text-green-600" /> },
-  { name: "Express", icon: <SiExpress className="text-zinc-400" /> },
-  { name: "MongoDB", icon: <SiMongodb className="text-green-500" /> },
-  { name: "Tailwind CSS", icon: <SiTailwindcss className="text-cyan-400" /> },
-  { name: "Git", icon: <SiGit className="text-orange-600" /> },
-  {
-    name: "GitHub",
-    icon: <SiGithub className="text-white bg-black rounded-full p-[2px]" />,
-  },
-  { name: "Framer Motion", icon: <SiFramer className="text-pink-500" /> },
-  { name: "Firebase", icon: <SiFirebase className="text-yellow-400" /> },
-];
 
 const Resume = ({ darkMode }) => {
   return (
@@ -64,10 +34,10 @@ const Resume = ({ darkMode }) => {
         }`}
       >
         <p className="text-lg mb-6">
-          I’m a Full Stack Developer skilled in building modern, scalable, and
-          interactive web apps using the <strong>MERN stack</strong>,{" "}
-          <strong>Tailwind CSS</strong>, and tools like{" "}
-          <strong>Framer Motion</strong>.
+          I’m a Full Stack Software Engineer building enterprise web apps with{" "}
+          <strong>C#</strong> and <strong>ASP.NET Core</strong>, and modern
+          apps with the <strong>MERN stack</strong> and{" "}
+          <strong>Next.js</strong>.
         </p>
         <p className="text-lg mb-6">
           From travel websites to LMS platforms, I love solving real-world
@@ -90,7 +60,7 @@ const Resume = ({ darkMode }) => {
           </a>
           <a
             href={CV}
-            download
+            download="Mehboob-Ali-Resume.pdf"
             className={`flex items-center gap-2 justify-center px-5 py-3 rounded-md text-sm font-medium transition ${
               darkMode
                 ? "bg-white text-black hover:bg-zinc-200"
@@ -114,27 +84,33 @@ const Resume = ({ darkMode }) => {
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
-        {skills.map((skill, i) => (
-          <m.div
-            key={i}
-            whileHover={{
-              scale: 1.08,
-              rotate: [0, 1, -1, 0],
-              boxShadow: darkMode
-                ? "0px 0px 10px rgba(255,255,255,0.2)"
-                : "0px 0px 10px rgba(0,0,0,0.1)",
-            }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className={`flex flex-col items-center justify-center p-5 h-32 text-center rounded-xl font-medium transition-all border  hover:-translate-y-1 hover:shadow-lg ${
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        {skillGroups.map((group) => (
+          <div
+            key={group.title}
+            className={`p-6 rounded-xl border shadow-md ${
               darkMode
-                ? "bg-zinc-800 text-white border-zinc-600 hover:bg-zinc-700"
-                : "bg-white text-zinc-800 border-gray-300 hover:bg-gray-100"
+                ? "bg-zinc-800 border-zinc-700"
+                : "bg-white border-zinc-200"
             }`}
           >
-            <div className="text-3xl mb-2">{skill.icon}</div>
-            <span className="text-sm">{skill.name}</span>
-          </m.div>
+            <h4 className="text-lg font-semibold mb-4">{group.title}</h4>
+            <ul className="flex flex-wrap gap-2">
+              {group.skills.map(({ name, icon: Icon, color }) => (
+                <li
+                  key={name}
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm font-medium ${
+                    darkMode
+                      ? "bg-zinc-900 border-zinc-700"
+                      : "bg-zinc-50 border-zinc-200"
+                  }`}
+                >
+                  {Icon && <Icon aria-hidden="true" className={color} />}
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
     </section>
