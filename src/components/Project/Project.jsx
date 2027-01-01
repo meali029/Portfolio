@@ -1,240 +1,102 @@
-import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { m } from "framer-motion";
+import { Globe, Github, ChevronRight, ArrowRight } from "lucide-react";
 import projects from "./project.json";
-import { Globe, Github, ChevronLeft, ChevronRight } from "lucide-react";
-import ProjectThumbnail from "./ProjectThumbnail";
 import { generateProjectId } from "../../utils/projectUtils";
+import { getThumbnailUrl } from "../../utils/thumbnailUtils";
 
-const Project = ({ darkMode }) => {
-  // Show only first 4 featured projects
-  const featuredProjects = projects.slice(0, 4);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const maxIndex = featuredProjects.length - 1;
+const linkClass =
+  "inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition";
 
-  const scroll = (direction) => {
-    setCurrentIndex((prevIndex) =>
-      direction === "left"
-        ? Math.max(prevIndex - 1, 0)
-        : Math.min(prevIndex + 1, maxIndex)
-    );
-  };
-
-  useEffect(() => {
-    // Auto-center on first project
-    setCurrentIndex(0);
-  }, []);
+// Screenshot on one side and the story on the other, swapping sides each row.
+const ProjectRow = ({ project, flipped }) => {
+  const detail = `/projects/${generateProjectId(project)}`;
 
   return (
-    <section
-      className={`min-h-fit flex flex-col justify-center items-center px-6 py-16 md:px-24 md:py-6 transition-all duration-500 ${
-        darkMode ? "bg-black text-white" : "bg-white text-zinc-900"
-      }`}
+    <m.article
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.5 }}
+      className="grid gap-6 md:grid-cols-2 md:gap-12 items-center"
     >
-      {/* Header with View All Button */}
-      <div className="w-full max-w-6xl mb-8">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-          <m.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-3xl md:text-4xl font-extrabold"
-          >
-            My Projects
-          </m.h2>
-          
-          {/* View All Projects Button */}
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="w-full sm:w-auto"
-          >
-            <Link
-              to="/projects"
-              className={`inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 text-sm sm:text-base rounded-full font-medium transition-all w-full sm:w-auto ${
-                darkMode
-                  ? "bg-white text-black hover:bg-zinc-100"
-                  : "bg-black text-white hover:bg-zinc-800"
-              }`}
-            >
-              View All Projects
-              <ChevronRight size={18} />
-            </Link>
-          </m.div>
-        </div>
-
-        <m.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className={`text-base md:text-lg max-w-2xl ${
-            darkMode ? "text-zinc-400" : "text-zinc-600"
-          }`}
-        >
-          A selection of apps, websites, and tools I've built or contributed to
-          recently.
-        </m.p>
-      </div>
-
-      {/* Carousel Display */}
-      <div
-        className="relative w-full h-[500px] md:h-[450px] flex overflow-x-hidden items-center justify-center perspective-1000"
-        style={{ perspective: "1000px" }}
+      <Link
+        to={detail}
+        aria-label={`${project.title} details`}
+        className={`block overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 ${
+          flipped ? "md:order-2" : ""
+        }`}
       >
-        {featuredProjects.map((project, idx) => {
-          const isActive = currentIndex === idx;
-          const isLeft = idx < currentIndex;
-          const isRight = idx > currentIndex;
+        <img
+          src={getThumbnailUrl(project)}
+          alt={`${project.title} screenshot`}
+          loading="lazy"
+          className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 hover:scale-105"
+        />
+      </Link>
 
-          let transformStyle = "";
-          if (isLeft) {
-            transformStyle = "translateX(-100%) scale(0.9) rotateY(20deg)";
-          } else if (isRight) {
-            transformStyle = "translateX(100%) scale(0.9) rotateY(-20deg)";
-          }
-
-          return (
-            <m.div
-              key={idx}
-              inert={!isActive}
-              initial={false}
-              animate={{
-                opacity: isActive ? 1 : 0.4,
-                filter: isActive ? "blur(0px)" : "blur(4px)",
-                transform: isActive ? "scale(1) rotateY(0deg)" : transformStyle,
-                zIndex: isActive ? 10 : 0,
-              }}
-              transition={{ duration: 0.5 }}
-              className={`absolute w-full max-w-[340px] p-0 rounded-2xl shadow-xl border overflow-hidden transition-all duration-500 ${
-                darkMode
-                  ? "bg-zinc-800 border-zinc-700 text-white"
-                  : "bg-white border-gray-300 text-zinc-900 shadow-2xl"
-              } ${!isActive ? "pointer-events-none hidden md:block" : "block"}`}
-              style={{ transformStyle: "preserve-3d" }}
+      <div>
+        <h3 className="text-2xl md:text-3xl font-bold mb-3">
+          <Link to={detail} className="hover:underline">{project.title}</Link>
+        </h3>
+        <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+          {project.problem || project.description}
+        </p>
+        {project.role && (
+          <p className="leading-relaxed mb-4 text-zinc-600 dark:text-zinc-400">
+            <span className="font-semibold text-zinc-900 dark:text-white">My part: </span>
+            {project.role}
+          </p>
+        )}
+        <ul className="flex flex-wrap gap-2 mb-6">
+          {project.tech.map((tech) => (
+            <li
+              key={tech}
+              className="text-xs px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
             >
-              {/* Thumbnail */}
-              <Link to={`/projects/${generateProjectId(project)}`} className="block">
-                <div className="h-[200px] overflow-hidden">
-                  <ProjectThumbnail project={project} size="medium" />
-                </div>
-              </Link>
-              
-              <div className="p-6">
-              <div className="flex  justify-between items-start mb-3">
-                <Link to={`/projects/${generateProjectId(project)}`}>
-                  <h3 className="text-lg font-semibold hover:underline">{project.title}</h3>
-                </Link>
-                <span
-                  className={`text-xs font-semibold px-2 py-1 rounded-full ${
-                    project.status === "Active"
-                      ? "bg-green-600 text-white"
-                      : "bg-yellow-500 text-white"
-                  }`}
-                >
-                  {project.status}
-                </span>
-              </div>
-
-              <p
-                className={`text-sm mb-4 ${
-                  darkMode ? "text-zinc-300" : "text-zinc-700"
-                }`}
-              >
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.tech.map((tech, i) => (
-                  <span
-                    key={i}
-                    className={`text-xs px-2 py-1 rounded-md ${
-                      darkMode
-                        ? "bg-zinc-600 text-white"
-                        : "bg-zinc-200 text-zinc-800"
-                    }`}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex gap-2">
-                {project.website && (  <a
-                  href={project.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`flex items-center gap-1 px-3 py-1.5 rounded-md text-sm font-medium hover:opacity-80 transition ${
-                    darkMode ? "bg-white text-black" : "bg-black text-white"
-                  }`}
-                >
-                  <Globe size={16} /> Website
-                </a>)}
-              
-                <a
-                  href={project.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`flex items-center gap-1 px-3 py-1.5 rounded-md text-sm font-medium hover:opacity-80 transition ${
-                    darkMode ? "bg-white text-black" : "bg-black text-white"
-                  }`}
-                >
-                  <Github size={16} /> Source
-                </a>
-              </div>
-              </div>
-            </m.div>
-          );
-        })}
+              {tech}
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-3">
+          <Link to={detail} className={linkClass}>
+            Details <ArrowRight size={16} />
+          </Link>
+          {project.website && (
+            <a href={project.website} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <Globe size={16} /> Website
+            </a>
+          )}
+          <a href={project.source} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <Github size={16} /> Source
+          </a>
+        </div>
       </div>
-      {/* Scroll Buttons */}
-      <div className="flex justify-between items-center mb-6 md:mb-3 gap-4">
-        <button
-          onClick={() => scroll("left")}
-          aria-label="Previous project"
-          disabled={currentIndex === 0}
-          className={`p-2 rounded-full border transition-all disabled:opacity-40 ${
-            darkMode
-              ? "border-zinc-600 hover:bg-zinc-700"
-              : "border-zinc-300 hover:bg-gray-200"
-          }`}
-        >
-          <ChevronLeft />
-        </button>
-        <button
-          onClick={() => scroll("right")}
-          aria-label="Next project"
-          disabled={currentIndex === maxIndex}
-          className={`p-2 rounded-full border transition-all disabled:opacity-40 ${
-            darkMode
-              ? "border-zinc-600 hover:bg-zinc-700"
-              : "border-zinc-300 hover:bg-gray-200"
-          }`}
-        >
-          <ChevronRight />
-        </button>
-      </div>
-
-      {/* Pagination Dots */}
-      <div className="flex justify-center mt-6 md:mt-3 gap-2">
-        {featuredProjects.map((project, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentIndex(index)}
-            aria-label={`Show ${project.title}`}
-            aria-current={currentIndex === index}
-            className={`w-2 h-2 rounded-full ${
-              currentIndex === index
-                ? darkMode
-                  ? "bg-white"
-                  : "bg-black"
-                : "bg-gray-400"
-            }`}
-          />
-        ))}
-      </div>
-    </section>
+    </m.article>
   );
 };
+
+const Project = () => (
+  <section className="bg-white dark:bg-black text-zinc-900 dark:text-white px-6 md:px-24 py-20">
+    <div className="max-w-6xl mx-auto">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div>
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-2">My Projects</h2>
+          <p className="text-zinc-600 dark:text-zinc-400">Selected work.</p>
+        </div>
+        <Link to="/projects" className={linkClass}>
+          View All Projects <ChevronRight size={16} />
+        </Link>
+      </div>
+
+      <div className="space-y-20">
+        {/* The first four entries of project.json are featured. */}
+        {projects.slice(0, 4).map((project, i) => (
+          <ProjectRow key={generateProjectId(project)} project={project} flipped={i % 2 === 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Project;

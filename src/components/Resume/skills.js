@@ -4,7 +4,7 @@ import {
   SiTailwindcss, SiFramer, SiGooglemaps, SiDotnet, SiNuget, SiJsonwebtokens,
   SiNodedotjs, SiExpress, SiOpenapiinitiative, SiSocketdotio, SiPostgresql,
   SiMongodb, SiMysql, SiRedis, SiSupabase, SiPrisma, SiFirebase, SiOpenai,
-  SiGit, SiGithub, SiGithubactions, SiVercel, SiRailway,
+  SiGit, SiGithub, SiGithubactions, SiVercel, SiRailway, SiClaude, SiAnthropic,
 } from "react-icons/si";
 import {
   PiTableFill, PiLayoutFill, PiGlobeFill, PiArrowsLeftRightFill, PiQueueFill,
@@ -12,7 +12,7 @@ import {
   PiShieldCheckFill, PiInfinityFill, PiSquaresFourFill, PiUserGearFill,
   PiLightningFill, PiClockClockwiseFill, PiCircuitryFill, PiFlaskFill,
   PiPuzzlePieceFill, PiArrowsClockwiseFill, PiGitPullRequestFill,
-  PiHeadsetFill,
+  PiHeadsetFill, PiFlowArrowFill, PiCpuFill, PiGraphFill,
 } from "react-icons/pi";
 import { DiMsqlServer } from "react-icons/di";
 import { FaAws } from "react-icons/fa6";
@@ -67,6 +67,11 @@ const skills = [
   skill("Chatbots", PiRobotFill, "#14b8a6"),
   skill("LLM Evaluation", PiGaugeFill, "#e879f9"),
   skill("Guardrails", PiShieldCheckFill, "#22c55e"),
+  skill("Claude Code", SiClaude, "#d97757"),
+  skill("Claude Agent SDK", SiAnthropic),
+  skill("Agentic Workflows", PiFlowArrowFill, "#f59e0b"),
+  skill("AI Agents", PiCpuFill, "#818cf8"),
+  skill("MCP", PiGraphFill, "#2dd4bf"),
   skill("Microsoft Azure", VscAzure, "#0078d4"),
   skill("Git", SiGit, "#f05032"),
   skill("GitHub", SiGithub),

@@ -33,16 +33,13 @@ const Resume = ({ darkMode }) => {
           darkMode ? "bg-zinc-800 border-zinc-700" : "bg-white border-zinc-200"
         }`}
       >
-        <p className="text-lg mb-6">
-          I’m a Full Stack Software Engineer building enterprise web apps with{" "}
-          <strong>C#</strong> and <strong>ASP.NET Core</strong>, and modern
-          apps with the <strong>MERN stack</strong> and{" "}
-          <strong>Next.js</strong>.
+        <p className="text-2xl md:text-3xl font-extrabold tracking-tight mb-4">
+          I don’t just ship code. I own what it does.
         </p>
         <p className="text-lg mb-6">
-          From travel websites to LMS platforms, I love solving real-world
-          problems through clean code, beautiful interfaces, and smooth user
-          experiences.
+          From the first rough idea to the fix in production, I build software
+          people can trust with their data, their money and their time. AI
+          speeds me up. The decisions, and the responsibility, stay mine.
         </p>
 
         <div className="flex flex-col md:flex-row gap-4 justify-center mt-6">

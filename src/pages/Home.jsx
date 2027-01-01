@@ -12,19 +12,19 @@ const Home = () => {
   return (
     <main
       className={`pt-24 transition-colors duration-500 ${
-        darkMode ? "bg-zinc-900" : "bg-white"
+        darkMode ? "bg-black" : "bg-white"
       }`}
     >
       <div id="home">
-        <Hero darkMode={darkMode} />
+        <Hero />
       </div>
 
       <div id="about">
-        <About darkMode={darkMode} />
+        <About />
       </div>
 
       <div id="projects">
-        <Project darkMode={darkMode} />
+        <Project />
       </div>
 
       <div id="resume">
@@ -32,7 +32,7 @@ const Home = () => {
       </div>
 
       <div id="experience">
-        <Experience darkMode={darkMode} />
+        <Experience />
       </div>
 
       <div id="contact">

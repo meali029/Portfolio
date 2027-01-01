@@ -50,14 +50,14 @@ Tailwind 4 has no config file: theme extensions go in `@theme` in `App.css`.
 
 `components/Project/project.json` is the single source for all project views:
 
-- The home page carousel (`Project.jsx`) shows the **first four** entries, so order matters.
+- The home page (`Project.jsx`) shows the **first four** entries as large rows using `problem` and `role` (optional), so order matters.
 - `id` is the URL slug (falls back to a slug of `title`, see `utils/projectUtils.js`).
 - A project with `website` is "live"; without it, it is treated as a GitHub project. This drives badges and the type filter.
 - `status` is `"Active"` or `"Working"`; the filter buttons in `AllProjects.jsx` are hardcoded to those.
 - `thumbnail` is a screenshot in `public/projects/` (e.g. `/projects/roomsy.webp`). Without one, the GitHub Open Graph image is used.
 - `longDescription`, `features`, `challenges`, and `images` are optional extras rendered only on the detail page.
 
-The carousel in `Project.jsx` has its own card markup; `ProjectCard.jsx` is used only by `/projects`. A card design change may need both.
+The home rows in `Project.jsx` have their own markup; `ProjectCard.jsx` is used only by `/projects`. A card design change may need both.
 
 `ProjectThumbnail` is often placed inside a link, so pass `linkToProject` only where it is not, to avoid nested anchors.
 

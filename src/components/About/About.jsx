@@ -1,161 +1,73 @@
-import React, { useState } from "react";
-import profilePic from "../../assets/mehboob.webp";
-import { m, AnimatePresence } from "framer-motion";
+import { m } from "framer-motion";
+import {
+  Briefcase, CalendarDays, MapPin, GraduationCap,
+  ShieldCheck, Activity, Timer,
+} from "lucide-react";
 
-const About = ({ darkMode }) => {
-  const [showTechCard, setShowTechCard] = useState(false);
+const facts = [
+  { icon: Briefcase, label: "Currently", value: "Associate Software Engineer", note: "Futurenostics" },
+  { icon: CalendarDays, label: "Experience", value: "1+ year", note: "Building production software" },
+  { icon: MapPin, label: "Based in", value: "Islamabad", note: "Pakistan" },
+  { icon: GraduationCap, label: "Education", value: "BS Software Engineering", note: "Air University, 2022 – 2026" },
+];
 
-  return (
-    <section
-      className={`relative h-fit px-6 pt-24 md:px-24 pb-6 md:pb-26 md:pt-12 flex flex-col md:flex-row items-center justify-center gap-12 transition-all duration-500 overflow-hidden ${
-        darkMode ? "bg-black text-white" : "bg-white text-zinc-900"
-      }`}
-    >
-      {/* Dim & blur background when card is shown */}
-      {showTechCard && (
-        <div className="absolute inset-0 z-10 backdrop-blur-sm bg-black/20 transition-all duration-300" />
-      )}
+// What matters beyond writing code, each backed by real work.
+const proofs = [
+  { icon: ShieldCheck, title: "Secure", text: "Role-based access and verified payments, so only the right people get in." },
+  { icon: Activity, title: "Reliable", text: "Fixes backed by tests, and failures contained before they spread." },
+  { icon: Timer, title: "Worth it", text: "Turned 14–15 hours of manual work into a few minutes." },
+];
 
-      {/* Background Tech Card Appearing on Hover */}
-      <AnimatePresence>
-        {showTechCard && (
-          <m.div
-            initial={{ opacity: 0, scale: 0.9, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 30 }}
-            transition={{ type: "spring", stiffness: 100, damping: 20 }}
-            className="absolute inset-0 flex justify-center items-center z-20"
-          >
-            <div
-              className={`w-[450px] h-[450px] rounded-full blur-3xl border border-dashed shadow-inner ${
-                darkMode
-                  ? "bg-zinc-600 border-zinc-500"
-                  : "bg-gray-300/40 border-gray-400"
-              }`}
-            ></div>
+const tile =
+  "rounded-2xl border p-6 bg-zinc-50 border-zinc-200 dark:bg-zinc-900 dark:border-zinc-800";
 
-            <div
-              className={`absolute w-96 h-96 rounded-2xl backdrop-blur-xl p-8 border shadow-2xl flex flex-col items-center justify-center space-y-6 ${
-                darkMode
-                  ? "bg-zinc-800/80 text-white border-zinc-700"
-                  : "bg-white/90 text-zinc-900 border-gray-200"
-              }`}
-            >
-              <h3 className="text-xl font-bold tracking-wide mb-2">
-                🚀 Tech Stack
-              </h3>
-              <ul className="grid grid-cols-2 gap-4 text-center font-medium text-sm">
-                <li className={`px-4 py-2 rounded-xl shadow-md border transition ${
-                  darkMode
-                    ? "bg-zinc-700 text-white border-zinc-600 hover:bg-zinc-600"
-                    : "bg-white text-zinc-800 border-gray-200 hover:bg-gray-100"
-                }`}>
-                  .NET / C#
-                </li>
-                <li className={`px-4 py-2 rounded-xl shadow-md border transition ${
-                  darkMode
-                    ? "bg-zinc-700 text-white border-zinc-600 hover:bg-zinc-600"
-                    : "bg-white text-zinc-800 border-gray-200 hover:bg-gray-100"
-                }`}>
-                  MERN Stack
-                </li>
-                <li className={`px-4 py-2 rounded-xl shadow-md border transition ${
-                  darkMode
-                    ? "bg-zinc-700 text-white border-zinc-600 hover:bg-zinc-600"
-                    : "bg-white text-zinc-800 border-gray-200 hover:bg-gray-100"
-                }`}>
-                  Next.js
-                </li>
-                <li className={`px-4 py-2 rounded-xl shadow-md border transition ${
-                  darkMode
-                    ? "bg-zinc-700 text-white border-zinc-600 hover:bg-zinc-600"
-                    : "bg-white text-zinc-800 border-gray-200 hover:bg-gray-100"
-                }`}>
-                  SQL & Azure
-                </li>
-              </ul>
-            </div>
-          </m.div>
-        )}
-      </AnimatePresence>
-
-      {/* Profile Image */}
+// A "bento" grid: one large introduction tile and four small fact tiles.
+const About = () => (
+  <section className="bg-white dark:bg-black text-zinc-900 dark:text-white px-6 md:px-24 py-20">
+    <div className="max-w-6xl mx-auto">
+      <h2 className="text-3xl md:text-4xl font-extrabold mb-8">About Me</h2>
 
       <m.div
-        onHoverStart={() => setShowTechCard(true)}
-        onHoverEnd={() => setShowTechCard(false)}
-        className="relative group z-30 shrink-0"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
       >
-        <m.div
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.1 }}
-          className="rounded-full overflow-hidden border-4 border-gray-300 dark:border-zinc-700 shadow-lg"
-        >
-          <img
-            src={profilePic}
-            alt="Mehboob Ali"
-            loading="lazy"
-            width={208}
-            height={208}
-            className="w-52 h-52 object-cover rounded-full"
-          />
-        </m.div>
-      </m.div>
+        <div className={`${tile} sm:col-span-2 lg:row-span-2 flex flex-col justify-center`}>
+          <p className="text-2xl md:text-3xl font-extrabold tracking-tight leading-tight mb-3">
+            Anyone can vibe-code an app.
+            <br />
+            I build the one that survives real users.
+          </p>
+          <p className="leading-relaxed mb-6 text-zinc-600 dark:text-zinc-400">
+            AI makes the first version easy. What comes after is the real job:
+            keeping data safe and keeping things running.
+          </p>
+          <ul className="space-y-4">
+            {proofs.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-3">
+                <Icon size={20} className="shrink-0 mt-0.5" />
+                <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  <span className="font-bold text-zinc-900 dark:text-white">{title}. </span>
+                  {text}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      {/* About Text */}
-      <m.div
-        initial={{ opacity: 0, x: 40, filter: "blur(10px)" }}
-        animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-        exit={{ opacity: 0, filter: "blur(10px)" }}
-        transition={{ type: "spring", stiffness: 100 }}
-        className="max-w-2xl text-center md:text-left z-10 "
-      >
-        <h2
-          className={`text-3xl md:text-4xl font-bold mb-6  ${
-            darkMode ? "text-white" : "text-zinc-800"
-          }`}
-        >
-          About Me
-        </h2>
-        <p
-          className={`text-base md:text-lg leading-relaxed mb-4  ${
-            darkMode ? "text-zinc-300" : "text-zinc-800"
-          }`}
-        >
-          Hey there 👋 I'm <span className="font-semibold">Mehboob Ali</span>, a
-          Full Stack Software Engineer based in Islamabad, Pakistan 🇵🇰, with
-          a BS in Software Engineering from Air University. I currently work as
-          an Associate Software Engineer at Futurenostics.
-        </p>
-        <p
-          className={`text-base md:text-lg leading-relaxed mb-4  ${
-            darkMode ? "text-zinc-300" : "text-zinc-800"
-          }`}
-        >
-          At work I build enterprise web applications with C#, ASP.NET Core,
-          Vue and SQL databases. I also build with the MERN stack (MongoDB,
-          Express, React, Node.js) and Next.js.
-        </p>
-        <p
-          className={`text-base md:text-lg leading-relaxed mb-4  ${
-            darkMode ? "text-zinc-300" : "text-zinc-800"
-          }`}
-        >
-          Real-world builds? <strong>SkillUp</strong>, a freelancing
-          marketplace with AI-based proposal scoring, and{" "}
-          <strong>Roomsy</strong>, a roommate matching platform 🚀.
-        </p>
-        <p
-          className={`text-base md:text-lg leading-relaxed  ${
-            darkMode ? "text-zinc-300" : "text-zinc-800"
-          }`}
-        >
-          I’m fascinated by the lifecycle of web apps from design to
-          deployment. Let’s innovate together and build something next-level 💡.
-        </p>
+        {facts.map(({ icon: Icon, label, value, note }) => (
+          <div key={label} className={tile}>
+            <Icon size={20} className="mb-4 text-zinc-500" />
+            <p className="text-xs uppercase tracking-widest text-zinc-500 mb-1">{label}</p>
+            <p className="text-lg font-bold leading-snug">{value}</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">{note}</p>
+          </div>
+        ))}
       </m.div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;

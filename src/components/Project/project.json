@@ -1,41 +1,93 @@
 [
-
   {
-    "id": "travel-website",
-    "title": "Travel Website",
-    "description": "A travel website great interface with a focus on user experience, built using MERN stack.",
+    "id": "skillup",
+    "title": "SkillUp",
+    "description": "A freelancing marketplace for clients and freelancers, with AI-based proposal scoring and real-time messaging.",
+    "problem": "Clients need a way to post work and hire, and freelancers need to find jobs, send proposals, manage contracts and get paid, all in one place.",
+    "role": "Built job posting, proposals, contracts and real-time messaging, AI proposal scoring, Redis caching with background workers, local payment integrations and CNIC verification. This was my final year project.",
     "status": "Active",
-    "tech": ["MongoDB", "Express", "React", "Node.js"],
-    "website": "https://travel-explore-seven.vercel.app/",
-    "source": "https://github.com/meali029/travelExplorer",
-    "thumbnail": "/projects/travel-website.webp"
-  },
-  {
-    "id": "cartly-ecommerce",
-    "title": "Cartly (E-commerce)",
-    "description": "An e-commerce website with a focus on user experience, built using MERN stack.",
-    "status": "Active",
-    "tech": ["MongoDB", "Express", "React", "Node.js"],
-    "website": "https://cartly-shop.vercel.app/",
-    "source": "https://github.com/meali029/Cartly",
-    "thumbnail": "/projects/cartly-ecommerce.webp"
+    "tech": [
+      "MongoDB",
+      "Express",
+      "React",
+      "Node.js",
+      "Redis",
+      "Socket.IO",
+      "Python"
+    ],
+    "website": "https://skill-up-pk.vercel.app/",
+    "source": "https://github.com/meali029/Skillup-Client",
+    "thumbnail": "/projects/skillup.webp",
+    "features": [
+      "Job posting, proposals and contracts for clients, freelancers and admins",
+      "Real-time messaging with Socket.IO",
+      "AI proposal scoring and job recommendations, with a circuit breaker for service failures",
+      "Redis caching and BullMQ background workers",
+      "Safepay, JazzCash and Easypaisa payments with HMAC-verified webhooks",
+      "CNIC verification with Python OCR"
+    ]
   },
   {
     "id": "roomsy",
     "title": "Roomsy",
     "description": "Finding roommates made easy in Pakistan. And also your privacy is our priority.",
     "status": "Working",
-    "tech": ["Next.js", "Supabase", "Prisma", "Tailwind CSS", "Node.js"],
+    "tech": [
+      "Next.js",
+      "Supabase",
+      "Prisma",
+      "Tailwind CSS",
+      "Node.js"
+    ],
     "website": "https://roomsy-pk.vercel.app/",
     "source": "https://github.com/meali029/Roomsy",
-    "thumbnail": "/projects/roomsy.webp"
+    "thumbnail": "/projects/roomsy.webp",
+    "problem": "Finding a roommate in Pakistan while keeping your personal details private.",
+    "role": "Built the privacy-first matching platform with server-side rendering, CNIC and selfie verification, and map-based location search."
+  },
+  {
+    "id": "travel-website",
+    "title": "Travel Website",
+    "description": "A travel website great interface with a focus on user experience, built using MERN stack.",
+    "status": "Active",
+    "tech": [
+      "MongoDB",
+      "Express",
+      "React",
+      "Node.js"
+    ],
+    "website": "https://travel-explore-seven.vercel.app/",
+    "source": "https://github.com/meali029/travelExplorer",
+    "thumbnail": "/projects/travel-website.webp",
+    "problem": "Exploring travel destinations in one clear, easy-to-use website."
+  },
+  {
+    "id": "cartly-ecommerce",
+    "title": "Cartly (E-commerce)",
+    "description": "An e-commerce website with a focus on user experience, built using MERN stack.",
+    "status": "Active",
+    "tech": [
+      "MongoDB",
+      "Express",
+      "React",
+      "Node.js"
+    ],
+    "website": "https://cartly-shop.vercel.app/",
+    "source": "https://github.com/meali029/Cartly",
+    "thumbnail": "/projects/cartly-ecommerce.webp",
+    "problem": "An online store with role-based access for different users and real-time updates."
   },
   {
     "id": "amit-patel",
     "title": "Amit Patel",
     "description": "A dental website designed for a dentist, emphasizing seamless user experience and functionality, developed using the MERN stack.",
     "status": "Active",
-    "tech": ["MongoDB", "Express", "React", "Node.js"],
+    "tech": [
+      "MongoDB",
+      "Express",
+      "React",
+      "Node.js"
+    ],
     "source": "https://github.com/meali029/Amit-patel",
     "thumbnail": "/projects/amit-patel.webp"
   },
@@ -44,7 +96,11 @@
     "title": "Task manager",
     "description": "A task manager application with a focus on user experience, built in Java, Spring, and javafx.",
     "status": "Active",
-    "tech": ["Java", "Spring", "JavaFX"],
+    "tech": [
+      "Java",
+      "Spring",
+      "JavaFX"
+    ],
     "source": "https://github.com/meali029/taskmanager",
     "thumbnail": "/projects/task-manager.webp"
   },
@@ -53,8 +109,12 @@
     "title": "Portfolio",
     "description": "My personal portfolio website showcasing my projects and skills.",
     "status": "Active",
-    "tech": ["React", "JavaScript", "CSS"],
-        "website": "https://mehboobali.netlify.app/",
+    "tech": [
+      "React",
+      "JavaScript",
+      "CSS"
+    ],
+    "website": "https://mehboobali.netlify.app/",
     "source": "https://github.com/meali029/Portfolio",
     "thumbnail": "/projects/portfolio.webp"
   },
@@ -63,16 +123,24 @@
     "title": "Weather App",
     "description": "A weather application that provides real-time weather updates.",
     "status": "Active",
-    "tech": ["JavaScript", "CSS"],
+    "tech": [
+      "JavaScript",
+      "CSS"
+    ],
     "source": "https://github.com/meali029/WeatherApp-",
     "thumbnail": "/projects/weather-app.webp"
   },
-    {
+  {
     "id": "learning-platform",
     "title": "Learning Platform",
     "description": "An online platform with structured lessons, quizzes, and performance tracking built using MERN stack.",
     "status": "Active",
-    "tech": ["MongoDB", "Express", "React", "Node.js"],
+    "tech": [
+      "MongoDB",
+      "Express",
+      "React",
+      "Node.js"
+    ],
     "source": "https://github.com/israrahmad831/Learning-Website",
     "thumbnail": "/projects/learning-platform.webp"
   }
