@@ -27,7 +27,6 @@ const Project = ({ darkMode }) => {
 
   return (
     <section
-      id="projects"
       className={`min-h-fit flex flex-col justify-center items-center px-6 py-16 md:px-24 md:py-6 transition-all duration-500 ${
         darkMode ? "bg-black text-white" : "bg-white text-zinc-900"
       }`}
@@ -98,6 +97,7 @@ const Project = ({ darkMode }) => {
           return (
             <motion.div
               key={idx}
+              inert={!isActive}
               initial={false}
               animate={{
                 opacity: isActive ? 1 : 0.4,
@@ -106,7 +106,7 @@ const Project = ({ darkMode }) => {
                 zIndex: isActive ? 10 : 0,
               }}
               transition={{ duration: 0.5 }}
-              className={`absolute w-[340px] p-0 rounded-2xl shadow-xl border overflow-hidden transition-all duration-500 ${
+              className={`absolute w-full max-w-[340px] p-0 rounded-2xl shadow-xl border overflow-hidden transition-all duration-500 ${
                 darkMode
                   ? "bg-zinc-800 border-zinc-700 text-white"
                   : "bg-white border-gray-300 text-zinc-900 shadow-2xl"
@@ -116,7 +116,7 @@ const Project = ({ darkMode }) => {
               {/* Thumbnail */}
               <Link to={`/projects/${generateProjectId(project)}`} className="block">
                 <div className="h-[200px] overflow-hidden">
-                  <ProjectThumbnail project={project} size="medium" darkMode={darkMode} />
+                  <ProjectThumbnail project={project} size="medium" loadPreview={isActive} />
                 </div>
               </Link>
               
@@ -191,6 +191,7 @@ const Project = ({ darkMode }) => {
       <div className="flex justify-between items-center mb-6 md:mb-3 gap-4">
         <button
           onClick={() => scroll("left")}
+          aria-label="Previous project"
           disabled={currentIndex === 0}
           className={`p-2 rounded-full border transition-all disabled:opacity-40 ${
             darkMode
@@ -202,6 +203,7 @@ const Project = ({ darkMode }) => {
         </button>
         <button
           onClick={() => scroll("right")}
+          aria-label="Next project"
           disabled={currentIndex === maxIndex}
           className={`p-2 rounded-full border transition-all disabled:opacity-40 ${
             darkMode
@@ -215,10 +217,12 @@ const Project = ({ darkMode }) => {
 
       {/* Pagination Dots */}
       <div className="flex justify-center mt-6 md:mt-3 gap-2">
-        {featuredProjects.map((_, index) => (
+        {featuredProjects.map((project, index) => (
           <button
             key={index}
             onClick={() => setCurrentIndex(index)}
+            aria-label={`Show ${project.title}`}
+            aria-current={currentIndex === index}
             className={`w-2 h-2 rounded-full ${
               currentIndex === index
                 ? darkMode

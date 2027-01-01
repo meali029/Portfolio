@@ -76,7 +76,7 @@ const ProjectDetail = () => {
         >
           {/* Thumbnail */}
           <div className="mb-8 rounded-xl overflow-hidden shadow-2xl">
-            <ProjectThumbnail project={project} size="large" darkMode={darkMode} />
+            <ProjectThumbnail project={project} size="large" linkToProject />
           </div>
 
           {/* Title and Badges */}

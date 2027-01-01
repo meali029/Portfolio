@@ -22,41 +22,52 @@ const navItems = [
   { name: "Contact", icon: Mail },
 ];
 
+const sectionIds = navItems.map((item) => item.name.toLowerCase());
+
+// Home and Projects are pages; everything else is a section of the home page.
+const getPath = (id) => {
+  if (id === "home") return "/";
+  return id === "projects" ? "/projects" : `/#${id}`;
+};
+
 const Navbar = ({ darkMode, setDarkMode }) => {
-  const location = useLocation();
-  const isHomePage = location.pathname === "/";
-  const isProjectsPage = location.pathname === "/projects" || location.pathname.startsWith("/projects/");
+  const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [scrolledToTop, setScrolledToTop] = useState(true);
 
   useEffect(() => {
-    if (!isHomePage) {
-      // Set active section based on route
-      if (location.pathname === "/projects") {
-        setActiveSection("projects");
+    const update = () => {
+      setScrolledToTop(window.scrollY < 50);
+
+      if (!isHomePage) {
+        setActiveSection(pathname.startsWith("/projects") ? "projects" : "");
+        return;
       }
-      setScrolledToTop(false);
-      return;
-    }
 
-    const sections = document.querySelectorAll("section[id]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            setActiveSection(id);
-            setScrolledToTop(id === "navbar" ? true : false);
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
+      // The last section is too short to reach the line, so check for the end.
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      const line = window.innerHeight * 0.35;
+      const current = atBottom
+        ? sectionIds.at(-1)
+        : sectionIds.findLast(
+            (id) => document.getElementById(id)?.getBoundingClientRect().top <= line
+          );
+      setActiveSection(current ?? "home");
+    };
 
-    sections.forEach((section) => observer.observe(section));
-    return () => sections.forEach((section) => observer.unobserve(section));
-  }, [isHomePage, location.pathname]);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [isHomePage, pathname]);
+
   useEffect(() => {
     if (menuOpen) {
       document.body.classList.add("overflow-hidden");
@@ -76,11 +87,6 @@ const Navbar = ({ darkMode, setDarkMode }) => {
     return () => document.removeEventListener("keydown", handleEscape);
   }, [menuOpen]);
 
-  // Don't render navbar on projects pages
-  if (isProjectsPage) {
-    return null;
-  }
-
   return (
     <>
       <nav
@@ -92,7 +98,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
           className={`flex items-center px-6 py-2 shadow-lg backdrop-blur-md transition-all duration-300
             ${
               scrolledToTop
-                ? "h-[60px] rounded-full gap-10"
+                ? "h-[60px] rounded-full gap-4 lg:gap-10"
                 : "h-[55px] rounded-full gap-2"
             }
             ${
@@ -113,13 +119,13 @@ const Navbar = ({ darkMode, setDarkMode }) => {
               }
             `}
           >
-            <h1
+            <span
               className={`font-bold text-3xl ${
                 darkMode ? "text-white" : "text-black"
               }`}
             >
               {"</>M"}
-            </h1>
+            </span>
           </Link>
 
           {/* Nav Links */}
@@ -131,62 +137,13 @@ const Navbar = ({ darkMode, setDarkMode }) => {
             {navItems.map((item, i) => {
               const Icon = item.icon;
               const itemName = item.name.toLowerCase();
-              const isActive =
-                itemName === "projects"
-                  ? location.pathname.startsWith("/projects") || activeSection === "projects"
-                  : activeSection === itemName;
+              const isActive = activeSection === itemName;
 
-              // Special handling for Projects - always use route
-              if (itemName === "projects") {
-                return (
-                  <li key={i} className="relative group">
-                    <Link
-                      to="/projects"
-                      aria-label={`Navigate to ${item.name} section`}
-                      className={`flex items-center gap-1 font-bold relative px-3 py-2 rounded-xl transition-all duration-300 group-hover:scale-105
-    ${
-      isActive
-        ? darkMode
-          ? "bg-zinc-700 text-white"
-          : "bg-gray-200 text-black"
-        : darkMode
-        ? "hover:bg-zinc-800 text-white"
-        : "hover:bg-gray-100 text-black"
-    }
-  `}
-                    >
-                      <Icon size={scrolledToTop ? 18 : 22} />
-                      <span
-                        className={`ml-1 transition-all duration-300 ${
-                          scrolledToTop
-                            ? "inline"
-                            : "absolute opacity-0 group-hover:opacity-100 group-hover:top-[-40px] top-[0px] left-[19px] -translate-x-1/2  p-2 text-xs rounded-md shadow-md bg-zinc-800 text-white"
-                        } ${darkMode ? " text-white" : "text-black"}`}
-                      >
-                        {item.name}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              }
-
-              // For home page sections, use anchor links
-              // For other pages, navigate to home with hash
-              const href = isHomePage
-                ? `#${itemName}`
-                : `/#${itemName}`;
-              
               return (
                 <li key={i} className="relative group">
-                  <a
-                    href={href}
+                  <Link
+                    to={getPath(itemName)}
                     aria-label={`Navigate to ${item.name} section`}
-                    onClick={(e) => {
-                      if (!isHomePage) {
-                        e.preventDefault();
-                        window.location.href = href;
-                      }
-                    }}
                     className={`flex items-center gap-1 font-bold relative px-3 py-2 rounded-xl transition-all duration-300 group-hover:scale-105
     ${
       isActive
@@ -203,13 +160,13 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                     <span
                       className={`ml-1 transition-all duration-300 ${
                         scrolledToTop
-                          ? "inline"
+                          ? "hidden lg:inline"
                           : "absolute opacity-0 group-hover:opacity-100 group-hover:top-[-40px] top-[0px] left-[19px] -translate-x-1/2  p-2 text-xs rounded-md shadow-md bg-zinc-800 text-white"
                       } ${darkMode ? " text-white" : "text-black"}`}
                     >
                       {item.name}
                     </span>
-                  </a>
+                  </Link>
                 </li>
               );
             })}
@@ -261,47 +218,13 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                 {navItems.map((item, i) => {
                   const Icon = item.icon;
                   const itemName = item.name.toLowerCase();
-                  const isActive =
-                    itemName === "projects"
-                      ? location.pathname.startsWith("/projects")
-                      : activeSection === itemName;
+                  const isActive = activeSection === itemName;
 
-                  if (itemName === "projects") {
-                    return (
-                      <li key={i}>
-                        <Link
-                          to="/projects"
-                          onClick={() => setMenuOpen(false)}
-                          aria-label={`Navigate to ${item.name} section`}
-                          className={`flex items-center gap-3 px-4 py-2 rounded-xl transition-all duration-300
-                    ${
-                      isActive
-                        ? "bg-zinc-800 text-white"
-                        : darkMode
-                        ? "hover:bg-zinc-800"
-                        : "hover:bg-gray-100"
-                    }
-                  `}
-                        >
-                          <Icon size={20} />
-                          <span>{item.name}</span>
-                        </Link>
-                      </li>
-                    );
-                  }
-
-                  const href = isHomePage ? `#${itemName}` : `/#${itemName}`;
-                  
                   return (
                     <li key={i}>
-                      <a
-                        href={href}
-                        onClick={() => {
-                          setMenuOpen(false);
-                          if (!isHomePage) {
-                            window.location.href = href;
-                          }
-                        }}
+                      <Link
+                        to={getPath(itemName)}
+                        onClick={() => setMenuOpen(false)}
                         aria-label={`Navigate to ${item.name} section`}
                         className={`flex items-center gap-3 px-4 py-2 rounded-xl transition-all duration-300
                     ${
@@ -315,7 +238,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
                       >
                         <Icon size={20} />
                         <span>{item.name}</span>
-                      </a>
+                      </Link>
                     </li>
                   );
                 })}

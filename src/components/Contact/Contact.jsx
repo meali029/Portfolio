@@ -4,7 +4,7 @@ import { Linkedin } from "lucide-react";
 
 const Contact = ({ darkMode }) => {
   return (
-    <section id="contact">
+    <section>
       <div
         className={`min-h-[350px] px-6 md:px-24 pt-12 pb-24 transition-all duration-500 ${
           darkMode ? "bg-black text-white" : "bg-white text-zinc-800"

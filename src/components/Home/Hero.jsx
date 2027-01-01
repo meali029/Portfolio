@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { FaGithub, FaLinkedin, FaEnvelope, FaDownload } from "react-icons/fa";
 import { motion } from "framer-motion";
-// import Notification from "../../components/Notification/Notification";
 import CV from "../../assets/resume.pdf";
 
 const typingTexts = [
@@ -16,15 +15,14 @@ const Hero = ({ darkMode }) => {
   const [subIndex, setSubIndex] = useState(0);
   const [blink, setBlink] = useState(true);
   const [reverse, setReverse] = useState(false);
-  // const [notification, setNotification] = useState(null);
 
   // Typewriter Effect
   useEffect(() => {
     if (index === typingTexts.length) return;
 
     if (subIndex === typingTexts[index].length + 1 && !reverse) {
-      setTimeout(() => setReverse(true), 1000);
-      return;
+      const pause = setTimeout(() => setReverse(true), 1000);
+      return () => clearTimeout(pause);
     }
 
     if (subIndex === 0 && reverse) {
@@ -42,7 +40,7 @@ const Hero = ({ darkMode }) => {
     );
 
     return () => clearTimeout(timeout);
-  }, [subIndex, index, reverse, typingTexts]);
+  }, [subIndex, index, reverse]);
 
   // Blinking Cursor
   useEffect(() => {
@@ -51,14 +49,6 @@ const Hero = ({ darkMode }) => {
     }, 500);
     return () => clearInterval(blinkInterval);
   }, []);
-  // Function to trigger a notification
-  // const triggerNotification = (message, type) => {
-  //   setNotification({ message, type });
-  // };
-  // useEffect(() => {
-  //   // Trigger a "Website under construction" notification on component mount
-  //   triggerNotification('Website is under development 👨‍💻', 'warning');
-  // }, []);
   return (
     <section
       className={`relative  h-[46rem] md:h-[30rem] pt-5 md:pt-0 md:pb-0 flex flex-col justify-center items-center text-center px-6 transition-colors duration-500 ${
@@ -86,13 +76,14 @@ const Hero = ({ darkMode }) => {
         />
 
         {[
-          { icon: FaGithub, link: "https://github.com/meali029" },
-          { icon: FaLinkedin, link: "https://linkedin.com/in/mehboob-ali2004" },
-          { icon: FaEnvelope, link: "mailto:mehboobaliali150@gmail.com" },
-        ].map(({ icon: Icon, link }, idx) => (
+          { label: "GitHub", icon: FaGithub, link: "https://github.com/meali029" },
+          { label: "LinkedIn", icon: FaLinkedin, link: "https://linkedin.com/in/mehboob-ali2004" },
+          { label: "Email", icon: FaEnvelope, link: "mailto:mehboobaliali150@gmail.com" },
+        ].map(({ label, icon: Icon, link }, idx) => (
           <a
             key={idx}
             href={link}
+            aria-label={label}
             target="_blank"
             rel="noopener noreferrer"
             className="p-3 rounded-full border border-current hover:bg-opacity-10 transition-all duration-300 hover:scale-110 shadow-md backdrop-blur-sm"
@@ -169,16 +160,7 @@ const Hero = ({ darkMode }) => {
             View Resume
           </a>
         </motion.div>
-        {/* Notification Display */}
       </motion.div>
-      {/* {notification && (
-        <Notification
-          message={notification.message}
-          type={notification.type}
-          autoHide={true}
-          onClose={() => setNotification(null)}
-        />
-      )} */}
     </section>
   );
 };

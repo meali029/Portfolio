@@ -1,3 +1,14 @@
+/* The browser shows this behind the page, e.g. when scrolling past the edge */
+html {
+  background-color: #fff;
+  color-scheme: light;
+}
+
+html.dark {
+  background-color: #18181b;
+  color-scheme: dark;
+}
+
 html, body, #root {
     scroll-behavior: smooth;
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -10,16 +21,3 @@ html, body, #root {
   body, #root {
     background-color: inherit;
   }
-  
-  /* tailwind config or global.css (if you want to smooth blur fade) */
-.transition-blur {
-  transition: backdrop-filter 0.3s ease, background-color 0.3s ease;
-}
-/* Custom scrollbar hide class */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none; 
-  scrollbar-width: none; 
-}
