@@ -38,7 +38,6 @@ const skills = [
 const Resume = ({ darkMode }) => {
   return (
     <section
-      id="resume"
       className={`min-h-fit px-6 md:px-24 py-24 transition-all duration-500 ${
         darkMode ? "bg-black text-white" : "bg-white text-zinc-900"
       }`}
@@ -117,7 +116,7 @@ const Resume = ({ darkMode }) => {
 
       <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
         {skills.map((skill, i) => (
-          <motion.a
+          <motion.div
             key={i}
             whileHover={{
               scale: 1.08,
@@ -135,7 +134,7 @@ const Resume = ({ darkMode }) => {
           >
             <div className="text-3xl mb-2">{skill.icon}</div>
             <span className="text-sm">{skill.name}</span>
-          </motion.a>
+          </motion.div>
         ))}
       </div>
     </section>

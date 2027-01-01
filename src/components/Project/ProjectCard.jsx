@@ -27,11 +27,7 @@ const ProjectCard = ({ project, darkMode, index = 0 }) => {
       >
         {/* Thumbnail */}
         <div className="relative">
-          <ProjectThumbnail
-            project={project}
-            size="medium"
-            darkMode={darkMode}
-          />
+          <ProjectThumbnail project={project} size="medium" />
         </div>
 
         {/* Content */}
