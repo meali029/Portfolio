@@ -1,4 +1,8 @@
 @import "tailwindcss";
+
+/* dark: follows the theme toggle (class on <html>), not the OS setting */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer utilities {
     .animate-slideDown {
       animation: slideDown 0.3s ease-out;
@@ -24,14 +28,4 @@ body, html {
 ::-webkit-scrollbar {
   width: 0;  
   height: 0;
-}
-
-.scroll-container {
-  overflow-y: scroll;
-  scrollbar-width: none;
-  -ms-overflow-style: none;  
-}
-
-.scroll-container::-webkit-scrollbar {
-  display: none;  
 }

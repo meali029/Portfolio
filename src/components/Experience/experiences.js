@@ -1,4 +1,5 @@
-// 🔄 experiences.js — keep this in `src/data/experiences.js`
+import { Laptop } from "lucide-react";
+import { SiUpwork } from "react-icons/si";
 
 const experiences = [
     {
@@ -13,7 +14,7 @@ const experiences = [
       role: "Freelance Web Developer",
       company: "Upwork / Remote",
       duration: "2024 - Present",
-      logo: "https://e7.pngegg.com/pngimages/744/960/png-clipart-upwork-computer-icons-freelancer-others-miscellaneous-text-thumbnail.png",
+      icon: SiUpwork,
       description:
         "Completed over 15 freelance projects. Built portfolio websites, admin dashboards, and responsive landing pages.",
     },
@@ -21,7 +22,7 @@ const experiences = [
       role: "Front-End Developer",
       company: "Freelance",
       duration: "Sep 2023 - Dec 2023",
-      logo: "https://static.vecteezy.com/system/resources/thumbnails/009/317/554/small/remote-work-icon-logo-illustration-employee-symbol-template-for-graphic-and-web-design-collection-free-vector.jpg",
+      icon: Laptop,
       description:
         "Designed and developed a client’s personal website using React, Tailwind, and hosted on Vercel.",
     },

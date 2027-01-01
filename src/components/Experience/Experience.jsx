@@ -1,12 +1,37 @@
-import React from "react";
+import { useState } from "react";
 import { Briefcase } from "lucide-react";
 import { motion } from "framer-motion";
 import experiences from "./experiences";
 
+// Bundled icon if there is one, else the company logo, else its initial.
+const CompanyLogo = ({ exp }) => {
+  const [failed, setFailed] = useState(false);
+  const Icon = exp.icon;
+
+  if (exp.logo && !failed) {
+    return (
+      <img
+        src={exp.logo}
+        alt={`${exp.company} logo`}
+        className="w-8 h-8 shrink-0 rounded-full border object-contain"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className="w-8 h-8 shrink-0 rounded-full border flex items-center justify-center text-sm font-bold"
+    >
+      {Icon ? <Icon size={16} /> : exp.company.charAt(0)}
+    </span>
+  );
+};
+
 const Experience = ({ darkMode }) => {
   return (
     <section
-      id="experience"
       className={`min-h-fit px-6 md:px-24 pb-6 pt-20 transition-all duration-500 ${
         darkMode ? "bg-black text-white" : "bg-white text-zinc-900"
       }`}
@@ -63,15 +88,7 @@ const Experience = ({ darkMode }) => {
               >
                 <div className="flex items-center gap-3 mb-3">
                   {/* Logo */}
-                  <img
-                    src={exp.logo}
-                    alt={`${exp.company} logo`}
-                    className="w-8 h-8 rounded-full border object-contain"
-                    onError={(e) => {
-                      e.target.src = "https://via.placeholder.com/32?text=" + exp.company.charAt(0);
-                      e.target.onerror = null;
-                    }}
-                  />
+                  <CompanyLogo exp={exp} />
                   {/* Role and Icon */}
                   <div className="flex items-center gap-2">
                     <Briefcase

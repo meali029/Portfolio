@@ -6,9 +6,9 @@ const Layout = ({ children }) => {
 
   return (
     <div className={`min-h-screen transition-colors duration-500 ${darkMode ? "bg-black" : "bg-white"}`}>
-      <section id="navbar">
+      <header>
         <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-      </section>
+      </header>
       {children}
     </div>
   );

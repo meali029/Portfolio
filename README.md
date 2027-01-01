@@ -26,7 +26,7 @@ This portfolio website serves as a reflection of my skills, achievements, and te
 - **About Me**: Detailed information about my background, skills, and passion for web development.
 - **Projects**: A showcase of my best projects with links to GitHub repositories and live demos.
 - **Experience**: A timeline of my professional journey and accomplishments.
-- **Contact**: A contact form where visitors can reach out to me directly.
+- **Contact**: A link to connect with me on LinkedIn.
 
 ---
 
@@ -34,15 +34,16 @@ This portfolio website serves as a reflection of my skills, achievements, and te
 
 - **Responsive Design**: Works on all screen sizes (mobile, tablet, and desktop).
 - **Smooth Animations**: Interactive animations using `Framer Motion` for a modern user experience.
-- **Dark/Light Mode**: Switch between light and dark themes based on user preference.
+- **Dark/Light Mode**: Switch between light and dark themes; your choice is remembered.
 - **Projects Section**: Display of my work with project titles, descriptions, and GitHub links.
-- **Contact Form**: Easily get in touch with me via a contact form.
+- **Live Previews**: Project cards show an embedded preview of the live website.
 
 ---
 
 ## **Technologies**
 
-- **Frontend**: React.js, Tailwind CSS, Framer Motion
+- **Frontend**: React 19, React Router, Tailwind CSS 4
+- **Build Tool**: Vite
 - **Animation Library**: Framer Motion
 - **Version Control**: Git, GitHub
 
@@ -69,10 +70,10 @@ Follow these steps to run the portfolio website locally:
 
 4. Run the development server:
    ```bash
-   npm start
+   npm run dev
    ```
 
-5. Open your browser and go to `http://localhost:3000` to view your portfolio.
+5. Open your browser and go to `http://localhost:5173` to view your portfolio.
 
 ---
 
@@ -96,18 +97,14 @@ If you'd like to contribute to my portfolio, follow these steps:
 
 ## **License**
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 ---
 
 ## **Contact**
 
-You can reach out to me via email or through the contact form on my portfolio website.
+You can reach out to me via email or LinkedIn.
 
 - **Email**: mehboobaliali150@gmail.com
 - **LinkedIn**: [Mehboob Ali](https://www.linkedin.com/in/mehboob-ali2004)
 - **GitHub**: [meali029 GitHub](https://github.com/meali029)
-
----
-
-Feel free to customize this template further according to the specifics of your portfolio! Let me know if you need any more adjustments or additions.

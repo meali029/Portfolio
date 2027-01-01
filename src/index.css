@@ -10,16 +10,3 @@ html, body, #root {
   body, #root {
     background-color: inherit;
   }
-  
-  /* tailwind config or global.css (if you want to smooth blur fade) */
-.transition-blur {
-  transition: backdrop-filter 0.3s ease, background-color 0.3s ease;
-}
-/* Custom scrollbar hide class */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none; 
-  scrollbar-width: none; 
-}

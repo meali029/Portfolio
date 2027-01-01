@@ -15,29 +15,29 @@ const Home = () => {
         darkMode ? "bg-zinc-900" : "bg-white"
       }`}
     >
-      <section id="home">
+      <div id="home">
         <Hero darkMode={darkMode} />
-      </section>
+      </div>
 
-      <section id="about">
+      <div id="about">
         <About darkMode={darkMode} />
-      </section>
+      </div>
 
-      <section id="projects">
+      <div id="projects">
         <Project darkMode={darkMode} />
-      </section>
+      </div>
 
-      <section id="resume">
+      <div id="resume">
         <Resume darkMode={darkMode} />
-      </section>
+      </div>
 
-      <section id="experience">
+      <div id="experience">
         <Experience darkMode={darkMode} />
-      </section>
+      </div>
 
-      <section id="contact">
+      <div id="contact">
         <Contact darkMode={darkMode} />
-      </section>
+      </div>
     </main>
   );
 };
