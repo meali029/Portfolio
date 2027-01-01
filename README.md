@@ -1,66 +1,58 @@
 # **My Portfolio**
 
-This is my personal portfolio website where I showcase my skills, projects, and experiences as a **Web Developer**. It's built using **React**, **Tailwind CSS**, and **Framer Motion** for smooth animations. The website serves as a platform for potential clients and employers to get to know more about me and the projects I've worked on.
+This is my personal portfolio website where I showcase my skills, projects, and experiences as a **Full Stack Developer**. It's built using **React**, **Tailwind CSS**, and **Framer Motion**.
+
+**Live site:** [mehboobali.netlify.app](https://mehboobali.netlify.app/)
 
 ---
 
 ## **Table of Contents**
 
-- [Description](#description)
 - [Features](#features)
 - [Technologies](#technologies)
 - [Installation](#installation)
-- [Usage](#usage)
+- [Scripts](#scripts)
+- [Adding a Project](#adding-a-project)
+- [Deployment](#deployment)
 - [Contributing](#contributing)
 - [License](#license)
 - [Contact](#contact)
 
 ---
 
-## **Description**
-
-This portfolio website serves as a reflection of my skills, achievements, and technical expertise. It is designed to be clean, responsive, and user-friendly, with an interactive interface where you can learn about my background, view my projects, and get in touch with me.
-
-### Key Features:
-- **Home Page**: Welcome message, brief introduction, and call-to-action.
-- **About Me**: Detailed information about my background, skills, and passion for web development.
-- **Projects**: A showcase of my best projects with links to GitHub repositories and live demos.
-- **Experience**: A timeline of my professional journey and accomplishments.
-- **Contact**: A link to connect with me on LinkedIn.
-
----
-
 ## **Features**
 
-- **Responsive Design**: Works on all screen sizes (mobile, tablet, and desktop).
-- **Smooth Animations**: Interactive animations using `Framer Motion` for a modern user experience.
+- **Single-page Home**: Introduction, About, featured Projects, Resume with skills, Experience, and Contact.
+- **All Projects Page**: Filter projects by status (Active or Working) and type (Live or GitHub).
+- **Project Detail Pages**: Description, tech stack, and links to the source code and live site.
 - **Dark/Light Mode**: Switch between light and dark themes; your choice is remembered.
-- **Projects Section**: Display of my work with project titles, descriptions, and GitHub links.
-- **Project Previews**: Lightweight screenshots, set with `thumbnail` in `project.json` and stored in `public/projects`.
+- **Responsive Design**: Works on mobile, tablet, and desktop.
+- **Lightweight Animations**: Framer Motion and CSS animations, with looping effects turned off for visitors who prefer reduced motion.
+- **404 Page**: Shown for unknown addresses.
 
 ---
 
 ## **Technologies**
 
-- **Frontend**: React 19, React Router, Tailwind CSS 4
+- **Frontend**: React 19, React Router 7, Tailwind CSS 4
+- **Animation**: Framer Motion
+- **Icons**: Lucide, React Icons
 - **Build Tool**: Vite
-- **Animation Library**: Framer Motion
-- **Version Control**: Git, GitHub
+- **Linting**: ESLint
+- **Hosting**: Netlify
 
 ---
 
 ## **Installation**
 
-Follow these steps to run the portfolio website locally:
-
 1. Clone the repository:
    ```bash
-   git clone https://github.com/meali029/portfolio.git
+   git clone https://github.com/meali029/Portfolio.git
    ```
 
 2. Navigate to the project directory:
    ```bash
-   cd portfolio
+   cd Portfolio
    ```
 
 3. Install the dependencies:
@@ -73,13 +65,49 @@ Follow these steps to run the portfolio website locally:
    npm run dev
    ```
 
-5. Open your browser and go to `http://localhost:5173` to view your portfolio.
+5. Open `http://localhost:5173` in your browser.
 
 ---
 
-## **Usage**
+## **Scripts**
 
-Once set up, you can view the portfolio in your browser. You can also make changes to the components if you'd like to add or remove sections. To deploy your portfolio, you can use services like **Netlify**, **Vercel**, or **GitHub Pages**.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Check the code with ESLint |
+
+---
+
+## **Adding a Project**
+
+Projects are listed in `src/components/Project/project.json`. The first four entries appear on the home page.
+
+```json
+{
+  "id": "my-project",
+  "title": "My Project",
+  "description": "A short summary of the project.",
+  "status": "Active",
+  "tech": ["React", "Node.js"],
+  "website": "https://example.com/",
+  "source": "https://github.com/username/my-project",
+  "thumbnail": "/projects/my-project.webp"
+}
+```
+
+- `id` is used in the page address (`/projects/my-project`).
+- `status` is `Active` or `Working`.
+- Leave out `website` if the project has no live site.
+- Put the screenshot in `public/projects/`. Without a `thumbnail`, GitHub's repository card is shown.
+- Optional fields for the detail page: `longDescription`, `features` (list), `challenges`, and `images` (list, shown for live projects).
+
+---
+
+## **Deployment**
+
+The site is hosted on Netlify. Build with `npm run build` and publish the `dist/` folder. The `public/_redirects` file lets page addresses such as `/projects` load directly.
 
 ---
 
@@ -107,4 +135,4 @@ You can reach out to me via email or LinkedIn.
 
 - **Email**: mehboobaliali150@gmail.com
 - **LinkedIn**: [Mehboob Ali](https://www.linkedin.com/in/mehboob-ali2004)
-- **GitHub**: [meali029 GitHub](https://github.com/meali029)
+- **GitHub**: [meali029](https://github.com/meali029)
