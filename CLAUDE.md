@@ -61,4 +61,4 @@ The carousel in `Project.jsx` has its own card markup; `ProjectCard.jsx` is used
 
 `ProjectThumbnail` is often placed inside a link, so pass `linkToProject` only where it is not, to avoid nested anchors.
 
-Experience entries live in `components/Experience/experiences.js`, and skill groups in `components/Resume/skills.js`.
+Experience entries live in `components/Experience/experiences.js`. Skill groups live in `components/Resume/skills.js`; `SkillGlobe.jsx` paints them on a canvas as a draggable globe (each skill has a unique icon, which must be made of filled SVG paths only). Do not name files that differ only by case or extension (Windows resolves `./Skills` to `skills.js`).

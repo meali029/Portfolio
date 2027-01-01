@@ -2,7 +2,7 @@ import React from "react";
 import { m } from "framer-motion";
 import { FileDown, Eye } from "lucide-react";
 import CV from "../../assets/resume.pdf";
-import skillGroups from "./skills";
+import SkillGlobe from "./SkillGlobe";
 
 
 const Resume = ({ darkMode }) => {
@@ -84,35 +84,7 @@ const Resume = ({ darkMode }) => {
         </p>
       </div>
 
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-        {skillGroups.map((group) => (
-          <div
-            key={group.title}
-            className={`p-6 rounded-xl border shadow-md ${
-              darkMode
-                ? "bg-zinc-800 border-zinc-700"
-                : "bg-white border-zinc-200"
-            }`}
-          >
-            <h4 className="text-lg font-semibold mb-4">{group.title}</h4>
-            <ul className="flex flex-wrap gap-2">
-              {group.skills.map(({ name, icon: Icon, color }) => (
-                <li
-                  key={name}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm font-medium ${
-                    darkMode
-                      ? "bg-zinc-900 border-zinc-700"
-                      : "bg-zinc-50 border-zinc-200"
-                  }`}
-                >
-                  {Icon && <Icon aria-hidden="true" className={color} />}
-                  {name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <SkillGlobe darkMode={darkMode} />
     </section>
   );
 };
