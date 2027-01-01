@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Globe, Github } from "lucide-react";
 import ProjectThumbnail from "./ProjectThumbnail";
 import { generateProjectId, getThumbnailType } from "../../utils/projectUtils";
@@ -10,7 +10,7 @@ const ProjectCard = ({ project, darkMode, index = 0 }) => {
   const isLive = thumbnailType === "live";
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -112,7 +112,7 @@ const ProjectCard = ({ project, darkMode, index = 0 }) => {
           </div>
         </div>
       </Link>
-    </motion.div>
+    </m.div>
   );
 };
 

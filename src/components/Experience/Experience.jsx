@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Briefcase } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import experiences from "./experiences";
 
 // Bundled icon if there is one, else the company logo, else its initial.
@@ -58,7 +58,7 @@ const Experience = ({ darkMode }) => {
         {experiences.map((exp, index) => {
           const isLeft = index % 2 === 0;
           return (
-            <motion.div
+            <m.div
               key={index}
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -78,7 +78,7 @@ const Experience = ({ darkMode }) => {
               />
 
               {/* Card */}
-              <motion.div
+              <m.div
                 whileHover={{ scale: 1.02 }}
                 className={`mt-6 md:mt-0 w-full md:w-5/12 p-6 rounded-2xl border shadow-md z-10 transition-all ${
                   darkMode
@@ -116,8 +116,8 @@ const Experience = ({ darkMode }) => {
                 >
                   {exp.description}
                 </p>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           );
         })}
       </div>

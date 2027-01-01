@@ -1,5 +1,5 @@
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft, Globe, Github, ExternalLink } from "lucide-react";
 import { useDarkMode } from "../context/DarkModeContext";
 import ProjectThumbnail from "../components/Project/ProjectThumbnail";
@@ -50,7 +50,7 @@ const ProjectDetail = () => {
     >
       {/* Back Button */}
       <div className="px-6 md:px-24 mb-8">
-        <motion.button
+        <m.button
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.4 }}
@@ -63,12 +63,12 @@ const ProjectDetail = () => {
         >
           <ArrowLeft size={18} className="transition-transform group-hover:-translate-x-1" />
           <span>Back to Projects</span>
-        </motion.button>
+        </m.button>
       </div>
 
       {/* Hero Section */}
       <div className="px-6 md:px-24 mb-12">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -107,14 +107,14 @@ const ProjectDetail = () => {
               </span>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Content */}
       <div className="px-6 md:px-24">
         <div className="max-w-4xl mx-auto">
           {/* Description */}
-          <motion.section
+          <m.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -128,10 +128,10 @@ const ProjectDetail = () => {
             >
               {project.longDescription || project.description}
             </p>
-          </motion.section>
+          </m.section>
 
           {/* Tech Stack */}
-          <motion.section
+          <m.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
@@ -152,11 +152,11 @@ const ProjectDetail = () => {
                 </span>
               ))}
             </div>
-          </motion.section>
+          </m.section>
 
           {/* Features */}
           {project.features && project.features.length > 0 && (
-            <motion.section
+            <m.section
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -175,12 +175,12 @@ const ProjectDetail = () => {
                   </li>
                 ))}
               </ul>
-            </motion.section>
+            </m.section>
           )}
 
           {/* Challenges */}
           {project.challenges && (
-            <motion.section
+            <m.section
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
@@ -194,12 +194,12 @@ const ProjectDetail = () => {
               >
                 {project.challenges}
               </p>
-            </motion.section>
+            </m.section>
           )}
 
           {/* Screenshots Gallery */}
           {project.images && project.images.length > 0 && isLive && (
-            <motion.section
+            <m.section
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
@@ -216,11 +216,11 @@ const ProjectDetail = () => {
                   />
                 ))}
               </div>
-            </motion.section>
+            </m.section>
           )}
 
           {/* Links */}
-          <motion.section
+          <m.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
@@ -256,7 +256,7 @@ const ProjectDetail = () => {
               View Source Code
               <ExternalLink size={16} />
             </a>
-          </motion.section>
+          </m.section>
         </div>
       </div>
     </main>

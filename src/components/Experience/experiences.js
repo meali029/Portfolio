@@ -6,7 +6,6 @@ const experiences = [
       role: "Full Stack Developer Intern",
       company: "Sillicom Technologies",
       duration: "Sep 2024 - Jan 2025",
-      logo: "https://www.sillicom.com/assets/logo-Dt5DQYqu.png",
       description:
         "Worked on real-time dashboards using MERN stack. Integrated REST APIs and built reusable React components.",
     },

@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { useDarkMode } from "../context/DarkModeContext";
 import ProjectCard from "../components/Project/ProjectCard";
@@ -34,7 +34,7 @@ const AllProjects = () => {
       }`}
     >
       {/* Back Button */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.4 }}
@@ -51,19 +51,19 @@ const AllProjects = () => {
           <ArrowLeft size={18} className="transition-transform group-hover:-translate-x-1" />
           <span>Back to Home</span>
         </Link>
-      </motion.div>
+      </m.div>
 
       {/* Header */}
       <div className="text-center mb-12">
-        <motion.h1
+        <m.h1
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="text-4xl md:text-5xl font-extrabold mb-4"
         >
           All Projects
-        </motion.h1>
-        <motion.p
+        </m.h1>
+        <m.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -75,7 +75,7 @@ const AllProjects = () => {
           {statusFilter !== "All" || typeFilter !== "All"
             ? ` (filtered)`
             : ""}
-        </motion.p>
+        </m.p>
       </div>
 
       {/* Filters */}

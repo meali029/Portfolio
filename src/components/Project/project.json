@@ -8,7 +8,7 @@
     "tech": ["MongoDB", "Express", "React", "Node.js"],
     "website": "https://travel-explore-seven.vercel.app/",
     "source": "https://github.com/meali029/travelExplorer",
-    "thumbnail": null
+    "thumbnail": "/projects/travel-website.webp"
   },
   {
     "id": "cartly-ecommerce",
@@ -18,7 +18,7 @@
     "tech": ["MongoDB", "Express", "React", "Node.js"],
     "website": "https://cartly-shop.vercel.app/",
     "source": "https://github.com/meali029/Cartly",
-    "thumbnail": null
+    "thumbnail": "/projects/cartly-ecommerce.webp"
   },
   {
     "id": "roomsy",
@@ -28,7 +28,7 @@
     "tech": ["Next.js", "Supabase", "Prisma", "Tailwind CSS", "Node.js"],
     "website": "https://roomsy-pk.vercel.app/",
     "source": "https://github.com/meali029/Roomsy",
-    "thumbnail": null
+    "thumbnail": "/projects/roomsy.webp"
   },
   {
     "id": "amit-patel",
@@ -37,7 +37,7 @@
     "status": "Active",
     "tech": ["MongoDB", "Express", "React", "Node.js"],
     "source": "https://github.com/meali029/Amit-patel",
-    "thumbnail": null
+    "thumbnail": "/projects/amit-patel.webp"
   },
   {
     "id": "task-manager",
@@ -46,7 +46,7 @@
     "status": "Active",
     "tech": ["Java", "Spring", "JavaFX"],
     "source": "https://github.com/meali029/taskmanager",
-    "thumbnail": null
+    "thumbnail": "/projects/task-manager.webp"
   },
   {
     "id": "portfolio",
@@ -56,7 +56,7 @@
     "tech": ["React", "JavaScript", "CSS"],
         "website": "https://mehboobali.netlify.app/",
     "source": "https://github.com/meali029/Portfolio",
-    "thumbnail": null
+    "thumbnail": "/projects/portfolio.webp"
   },
   {
     "id": "weather-app",
@@ -65,7 +65,7 @@
     "status": "Active",
     "tech": ["JavaScript", "CSS"],
     "source": "https://github.com/meali029/WeatherApp-",
-    "thumbnail": null
+    "thumbnail": "/projects/weather-app.webp"
   },
     {
     "id": "learning-platform",
@@ -74,6 +74,6 @@
     "status": "Active",
     "tech": ["MongoDB", "Express", "React", "Node.js"],
     "source": "https://github.com/israrahmad831/Learning-Website",
-    "thumbnail": null
+    "thumbnail": "/projects/learning-platform.webp"
   }
 ]

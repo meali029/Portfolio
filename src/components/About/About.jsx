@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import profilePic from "../../assets/mehboob.jpg";
-import { motion, AnimatePresence } from "framer-motion";
+import profilePic from "../../assets/mehboob.webp";
+import { m, AnimatePresence } from "framer-motion";
 
 const About = ({ darkMode }) => {
   const [showTechCard, setShowTechCard] = useState(false);
@@ -19,22 +19,20 @@ const About = ({ darkMode }) => {
       {/* Background Tech Card Appearing on Hover */}
       <AnimatePresence>
         {showTechCard && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.9, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 30 }}
             transition={{ type: "spring", stiffness: 100, damping: 20 }}
             className="absolute inset-0 flex justify-center items-center z-20"
           >
-            <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+            <div
               className={`w-[450px] h-[450px] rounded-full blur-3xl border border-dashed shadow-inner ${
                 darkMode
                   ? "bg-zinc-600 border-zinc-500"
                   : "bg-gray-300/40 border-gray-400"
               }`}
-            ></motion.div>
+            ></div>
 
             <div
               className={`absolute w-96 h-96 rounded-2xl backdrop-blur-xl p-8 border shadow-2xl flex flex-col items-center justify-center space-y-6 ${
@@ -77,18 +75,18 @@ const About = ({ darkMode }) => {
                 </li>
               </ul>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Profile Image */}
 
-      <motion.div
+      <m.div
         onHoverStart={() => setShowTechCard(true)}
         onHoverEnd={() => setShowTechCard(false)}
         className="relative group z-30"
       >
-        <motion.div
+        <m.div
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.1 }}
           className="rounded-full overflow-hidden border-4 border-gray-300 dark:border-zinc-700 shadow-lg"
@@ -96,13 +94,16 @@ const About = ({ darkMode }) => {
           <img
             src={profilePic}
             alt="Mehboob Ali"
+            loading="lazy"
+            width={208}
+            height={208}
             className="w-52 h-52 object-cover rounded-full"
           />
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
 
       {/* About Text */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, x: 40, filter: "blur(10px)" }}
         animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
         exit={{ opacity: 0, filter: "blur(10px)" }}
@@ -152,7 +153,7 @@ const About = ({ darkMode }) => {
           I’m fascinated by the lifecycle of web apps from design to
           deployment. Let’s innovate together and build something next-level 💡.
         </p>
-      </motion.div>
+      </m.div>
     </section>
   );
 };
