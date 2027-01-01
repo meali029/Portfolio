@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { LazyMotion, domAnimation } from "framer-motion";
 import "./App.css";
 import { DarkModeProvider } from "./context/DarkModeProvider";
 import Layout from "./components/Layout/Layout";
@@ -11,15 +12,18 @@ import NotFound from "./pages/NotFound";
 const App = () => {
   return (
     <DarkModeProvider>
-      <Layout>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<AllProjects />} />
-          <Route path="/projects/:id" element={<ProjectDetail />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Layout>
+      {/* Loads only the framer-motion features the site uses (<m.div>) */}
+      <LazyMotion features={domAnimation} strict>
+        <Layout>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<AllProjects />} />
+            <Route path="/projects/:id" element={<ProjectDetail />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Layout>
+      </LazyMotion>
     </DarkModeProvider>
   );
 };

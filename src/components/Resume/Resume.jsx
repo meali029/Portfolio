@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { FileDown, Eye } from "lucide-react";
 import {
   SiHtml5,
@@ -55,7 +55,7 @@ const Resume = ({ darkMode }) => {
       </div>
 
       {/* Summary Box */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 100, damping: 20 }}
@@ -100,7 +100,7 @@ const Resume = ({ darkMode }) => {
             <FileDown size={18} /> Download Resume
           </a>
         </div>
-      </motion.div>
+      </m.div>
 
       {/* Skills Section */}
       <div className="text-center mb-8">
@@ -116,7 +116,7 @@ const Resume = ({ darkMode }) => {
 
       <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
         {skills.map((skill, i) => (
-          <motion.div
+          <m.div
             key={i}
             whileHover={{
               scale: 1.08,
@@ -134,7 +134,7 @@ const Resume = ({ darkMode }) => {
           >
             <div className="text-3xl mb-2">{skill.icon}</div>
             <span className="text-sm">{skill.name}</span>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </section>

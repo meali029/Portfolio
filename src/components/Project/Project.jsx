@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import projects from "./project.json";
 import { Globe, Github, ChevronLeft, ChevronRight } from "lucide-react";
 import ProjectThumbnail from "./ProjectThumbnail";
@@ -34,17 +34,17 @@ const Project = ({ darkMode }) => {
       {/* Header with View All Button */}
       <div className="w-full max-w-6xl mb-8">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="text-3xl md:text-4xl font-extrabold"
           >
             My Projects
-          </motion.h2>
+          </m.h2>
           
           {/* View All Projects Button */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -61,10 +61,10 @@ const Project = ({ darkMode }) => {
               View All Projects
               <ChevronRight size={18} />
             </Link>
-          </motion.div>
+          </m.div>
         </div>
 
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
@@ -74,7 +74,7 @@ const Project = ({ darkMode }) => {
         >
           A selection of apps, websites, and tools I've built or contributed to
           recently.
-        </motion.p>
+        </m.p>
       </div>
 
       {/* Carousel Display */}
@@ -95,7 +95,7 @@ const Project = ({ darkMode }) => {
           }
 
           return (
-            <motion.div
+            <m.div
               key={idx}
               inert={!isActive}
               initial={false}
@@ -116,7 +116,7 @@ const Project = ({ darkMode }) => {
               {/* Thumbnail */}
               <Link to={`/projects/${generateProjectId(project)}`} className="block">
                 <div className="h-[200px] overflow-hidden">
-                  <ProjectThumbnail project={project} size="medium" loadPreview={isActive} />
+                  <ProjectThumbnail project={project} size="medium" />
                 </div>
               </Link>
               
@@ -183,7 +183,7 @@ const Project = ({ darkMode }) => {
                 </a>
               </div>
               </div>
-            </motion.div>
+            </m.div>
           );
         })}
       </div>

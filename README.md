@@ -36,7 +36,7 @@ This portfolio website serves as a reflection of my skills, achievements, and te
 - **Smooth Animations**: Interactive animations using `Framer Motion` for a modern user experience.
 - **Dark/Light Mode**: Switch between light and dark themes; your choice is remembered.
 - **Projects Section**: Display of my work with project titles, descriptions, and GitHub links.
-- **Live Previews**: Project cards show an embedded preview of the live website.
+- **Project Previews**: Lightweight screenshots, set with `thumbnail` in `project.json` and stored in `public/projects`.
 
 ---
 

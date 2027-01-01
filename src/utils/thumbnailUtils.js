@@ -10,8 +10,8 @@ export const getGitHubRepoPreviewUrl = (githubUrl) => {
 };
 
 /**
- * Preview image for a project: its custom thumbnail if set, otherwise the
- * GitHub repo card. Live sites without a thumbnail use an embedded preview.
+ * Preview image for a project: its own thumbnail (see public/projects) if set,
+ * otherwise the GitHub repo card.
  */
 export const getThumbnailUrl = (project) =>
   project.thumbnail || getGitHubRepoPreviewUrl(project.source);

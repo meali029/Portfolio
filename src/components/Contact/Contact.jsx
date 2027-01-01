@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Linkedin } from "lucide-react";
 
 const Contact = ({ darkMode }) => {
@@ -12,16 +12,16 @@ const Contact = ({ darkMode }) => {
       >
         <div className="max-w-4xl mx-auto text-center">
           {/* Header */}
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 80, damping: 15 }}
             className="text-3xl md:text-4xl font-bold mb-6"
           >
             Let’s Connect!
-          </motion.h2>
+          </m.h2>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -36,10 +36,10 @@ const Contact = ({ darkMode }) => {
           >
             Got a project, collaboration idea, or just wanna chat about tech? Hit
             me up on LinkedIn.
-          </motion.p>
+          </m.p>
 
           {/* LinkedIn Button with Seamless Shining Effect */}
-          <motion.a
+          <a
             href="https://www.linkedin.com/in/mehboob-ali2004/"
             target="_blank"
             rel="noopener noreferrer"
@@ -51,19 +51,8 @@ const Contact = ({ darkMode }) => {
             Connect on LinkedIn
 
             {/* Shining Effect */}
-            <motion.div
-              className="absolute inset-0 w-full h-full"
-              initial={{ x: "-150%" }}
-              animate={{ x: "150%" }}
-              transition={{
-                duration: 2,
-                ease: "linear",
-                repeat: Infinity,
-              }}
-            >
-              <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-50 blur-sm transform rotate-6"></div>
-            </motion.div>
-          </motion.a>
+            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shine" />
+          </a>
         </div>
       </div>
     </section>
