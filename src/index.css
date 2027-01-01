@@ -1,3 +1,14 @@
+/* The browser shows this behind the page, e.g. when scrolling past the edge */
+html {
+  background-color: #fff;
+  color-scheme: light;
+}
+
+html.dark {
+  background-color: #18181b;
+  color-scheme: dark;
+}
+
 html, body, #root {
     scroll-behavior: smooth;
     transition: background-color 0.3s ease, color 0.3s ease;
